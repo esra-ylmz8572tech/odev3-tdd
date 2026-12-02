@@ -16,3 +16,7 @@ def test_s3_find_student_returns_ege_kaya():
 
 def test_s4_find_student_unknown_number_returns_none():
     assert find_student(STUDENTS, "99999999") is None
+
+
+def test_s5_find_student_partial_number_returns_none():
+    assert find_student(STUDENTS, "2026") is None
