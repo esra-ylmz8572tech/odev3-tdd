@@ -20,9 +20,9 @@ aynı satırda gösterilebilir. S1 satırında grubun eklediği testler belirtil
 | S1 — örnek yazım | Form ve `Öğrenci numarası giriniz.` mesajı görünür; sonuç kartı yoktur. | [Kendi S1 görünüm testiniz] / pytest-django; [kendi S1 tarayıcı testiniz] / Selenium | [Son çalıştırmadaki gerçek sonuç; çalıştırmadan “geçti” yazmayınız.] |
 | S2 | `20260001` için Ada Deniz ve numarası görünür. | [Birim, görünüm, tarayıcı test adları] | [Gerçek sonuç] |
 | S3 | `20260002` için Ege Kaya görünür. | [Birim ve görünüm test adları] | [Gerçek sonuç] |
-| S4 | `99999999` için `None`; bulunamadı mesajı, sonuç kartı yok. | [Birim, görünüm, tarayıcı test adları] | [Gerçek sonuç] |
-| S5 | `2026` tam numarayla eşleşmez; `None`. | [Birim test adı] | [Gerçek sonuç] |
-| S6 | Boş sorgu için `None`; numara girme mesajı, sonuç kartı yok. | [Birim ve görünüm test adları] | [Gerçek sonuç] |
+| S4 | `99999999` için `None`; bulunamadı mesajı, sonuç kartı yok. | `test_s4_find_student_unknown_number_returns_none` / pytest; `test_s4_search_unknown_number_shows_not_found` / pytest-django; `test_s4_search_unknown_number_flow` / Selenium | Geçti: 3 testin üçü de geçti (son toplu çalıştırma: 14 passed). |
+| S5 | `2026` tam numarayla eşleşmez; `None`. | `test_s5_find_student_partial_number_returns_none` / pytest | Geçti. Test ilk çalıştırmada kod değiştirilmeden geçti; `find_student` zaten tam eşleşme yaptığı için. |
+| S6 | Boş sorgu için `None`; numara girme mesajı, sonuç kartı yok. | `test_s6_find_student_empty_string_returns_none` / pytest; `test_s6_empty_query_shows_prompt_and_no_result` / pytest-django | Geçti. Testler ilk çalıştırmada kod değiştirilmeden geçti; boş sorgu zaten `None` ve ilk mesajı döndürüyordu. |
 | S7 | Aynı tarayıcıda `20260001 → 20260002 → 99999999`; sonuç yenilenir, son adımda eski kart kalmaz. | [Tarayıcı test adı] | [Gerçek sonuç] |
 | S8 | Kaynak liste, kayıtlar ve sıra korunur; tekrar sorgu aynı sonucu verir. | [Birim test adı] | [Gerçek sonuç] |
 | E1 — yalnız örnek seçim | Dış boşluklar temizlenirse ` 20260001 ` için Ada Deniz bulunur; yalnız boşluk girilmesi boş sorgu sayılır. [Kendi seçiminizle değiştiriniz.] | [Seçtiğiniz davranışı sınayan gerçek test adları / araçları] | [Son çalıştırmadaki gerçek sonuç] |
@@ -36,6 +36,7 @@ sonuçlar yazılır. S1 ve S2 aşağıda yalnız örnek olarak kullanılmıştı
 |---|---|---|
 | S1 — örnek | [Gerçek bağlantı] — [Eklenen testte gözlenen eksik davranış] | [Gerçek bağlantı] — [Testi geçiren değişiklik ve sonuç] |
 | S2 — örnek | [Gerçek bağlantı] — [Beklenen kaydın neden bulunamadığı] | [Gerçek bağlantı] — [Doğru kaydı döndüren değişiklik ve sonuç] |
+| S4 | [51f91c7](https://github.com/esra-ylmz8572tech/odev3-tdd/commit/51f91c7) — `99999999` aranınca sayfada `Öğrenci bulunamadı.` mesajı yoktu; görünüm testi başarısız oldu. | [b4e66d1](https://github.com/esra-ylmz8572tech/odev3-tdd/commit/b4e66d1) — `students/views.py` içine eşleşme yoksa bu mesaj eklendi; testler geçti. |
 
 ## 3. Üyeler, GitHub hesapları ve katkılar
 
