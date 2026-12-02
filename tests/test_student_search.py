@@ -13,3 +13,15 @@ def test_s3_find_student_returns_ege_kaya():
     result = find_student(STUDENTS, "20260002")
 
     assert result == {"student_no": "20260002", "full_name": "Ege Kaya"}
+
+
+def test_s4_find_student_unknown_number_returns_none():
+    assert find_student(STUDENTS, "99999999") is None
+
+
+def test_s5_find_student_partial_number_returns_none():
+    assert find_student(STUDENTS, "2026") is None
+
+
+def test_s6_find_student_empty_string_returns_none():
+    assert find_student(STUDENTS, "") is None
