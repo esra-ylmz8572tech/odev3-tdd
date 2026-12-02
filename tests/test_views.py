@@ -53,3 +53,12 @@ def test_s3_search_returns_ege_kaya(client):
     assert 'id="result-full-name"' in html
     assert "Ege Kaya" in html
     assert "Ada Deniz" not in html
+
+def test_s4_search_unknown_number_shows_not_found(client):
+    response = client.get("/", {"student_no": "99999999"})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert 'id="search-message"' in html
+    assert "Öğrenci bulunamadı." in html
+    assert 'id="student-result"' not in html
