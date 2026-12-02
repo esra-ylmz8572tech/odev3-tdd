@@ -14,6 +14,8 @@ def search(request):
         student = find_student(STUDENTS, student_no)
         if student is not None:
             message = "Öğrenci bulundu."
+        else:
+            message = "Öğrenci bulunamadı."
 
     return render(
         request,
