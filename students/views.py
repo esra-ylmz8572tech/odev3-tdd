@@ -6,7 +6,7 @@ from student_search import find_student
 
 def search(request):
     """Öğrenci numarasıyla sorgulama yapar ve sonucu gösterir."""
-    student_no = request.GET.get("student_no", "")
+    student_no = request.GET.get("student_no", "").strip()
     student = None
     message = "Öğrenci numarası giriniz."
 
