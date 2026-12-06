@@ -7,16 +7,21 @@ def find_student(students, student_no):
     students: student_no ve full_name alanlı sözlüklerden oluşan liste.
     student_no: aranacak öğrenci numarası; str türündedir.
 
-    Eşleşmede ilgili kayda eşit bir sözlük döndürülür. Boş dize veya
-    eşleşmeyen numara için None döndürülür. Kısmi eşleşme yapılmaz.
-    Öğrenci numaralarının başındaki sıfırlar korunur.
-    Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
+    Eşleşmede ilgili kayda eşit bir sözlük döndürülür. Baştaki ve sondaki
+    boşluklar temizlenir; boş dize, yalnızca boşluk veya eşleşmeyen numara
+    için None döndürülür. Kısmi eşleşme yapılmaz. Öğrenci numaralarının
+    başındaki sıfırlar korunur. Kaynak liste, kayıtlar ve kayıt sırası
+    değiştirilmez.
     """
     if not student_no:
         return None
 
+    cleaned_no = student_no.strip()
+    if not cleaned_no:
+        return None
+
     for student in students:
-        if student["student_no"] == student_no:
+        if student["student_no"] == cleaned_no:
             return dict(student)
 
     return None
