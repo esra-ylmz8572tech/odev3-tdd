@@ -73,3 +73,29 @@ def test_s6_empty_query_shows_prompt_and_no_result(client):
     assert 'id="search-message"' in html
     assert "Öğrenci numarası giriniz." in html
     assert 'id="student-result"' not in html
+
+# E1 - Trim leading and trailing whitespace
+
+
+def test_e1_search_trims_outer_whitespace(client):
+    response = client.get("/", {"student_no": " 20260001 "})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert 'id="search-message"' in html
+    assert "Öğrenci bulundu." in html
+    assert 'id="student-result"' in html
+    assert 'id="result-student-no"' in html
+    assert "20260001" in html
+    assert 'id="result-full-name"' in html
+    assert "Ada Deniz" in html
+
+
+def test_e1_whitespace_only_query_shows_prompt_and_no_result(client):
+    response = client.get("/", {"student_no": "   "})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert 'id="search-message"' in html
+    assert "Öğrenci numarası giriniz." in html
+    assert 'id="student-result"' not in html

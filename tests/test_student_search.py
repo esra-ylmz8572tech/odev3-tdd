@@ -79,3 +79,15 @@ def test_s8_search_does_not_modify_data_after_multiple_queries():
     find_student(STUDENTS, "20260001")
 
     assert STUDENTS == original_students
+
+def test_e1_find_student_trims_outer_whitespace():
+    result = find_student(STUDENTS, " 20260001 ")
+
+    assert result == {
+        "student_no": "20260001",
+        "full_name": "Ada Deniz"
+    }
+
+
+def test_e1_find_student_whitespace_only_returns_none():
+    assert find_student(STUDENTS, "   ") is None
